@@ -1,0 +1,7 @@
+{
+  "appId": "com.ganeshraykar.fineart",
+  "appName": "Ganesh Fine Art",
+  "webDir": "src",
+  "backgroundColor": "#0d1417",
+  "android": { "allowMixedContent": false }
+}

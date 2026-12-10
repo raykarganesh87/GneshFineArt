@@ -1,0 +1,41 @@
+{
+  "name": "ganesh-fine-art",
+  "productName": "Ganesh Fine Art",
+  "version": "1.0.0",
+  "description": "Ganesh Fine Art - vector graphics design suite for Windows and Android",
+  "author": "Ganesh Raykar",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "npx http-server src -p 8080",
+    "dist:win": "electron-builder --win nsis portable",
+    "android:init": "cap add android && capacitor-assets generate --android && cap sync android",
+    "android:apk": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.2",
+    "@capacitor/share": "^6.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.ganeshraykar.fineart",
+    "productName": "Ganesh Fine Art",
+    "copyright": "Copyright (c) Ganesh Raykar",
+    "files": ["electron/**", "src/**", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "icon": "build/icon.png",
+      "target": ["nsis", "portable"],
+      "artifactName": "Ganesh-Fine-Art-${version}-${target}.${ext}"
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "Ganesh Fine Art" }
+  }
+}
