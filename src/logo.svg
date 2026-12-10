@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00c853"/>
+      <stop offset="0.55" stop-color="#00a6a6"/>
+      <stop offset="1" stop-color="#1565c0"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#bg)"/>
+  <circle cx="512" cy="470" r="330" fill="#ffffff" fill-opacity="0.08"/>
+  <!-- Letter G -->
+  <path d="M674.6 307.4 A230 230 0 1 0 742 470 L548 470" fill="none" stroke="#ffffff" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brush swoosh -->
+  <path d="M250 742 C400 690 620 690 790 742 C640 726 420 726 250 742 Z" fill="url(#swoosh)"/>
+  <!-- Wordmark -->
+  <text x="512" y="850" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="700" fill="#ffffff" letter-spacing="10">G FINE ART</text>
+</svg>

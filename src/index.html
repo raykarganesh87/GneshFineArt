@@ -1,1 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b2f2f">
+<title>Ganesh Fine Art</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><img src="logo.svg" alt="G Fine Art logo"><span>Ganesh Fine Art</span></div>
+  <nav class="menu">
+    <button id="b-new" title="New (Ctrl+N)">New</button>
+    <button id="b-open" title="Open project .gfa">Open</button>
+    <button id="b-save" title="Save project (Ctrl+S)">Save</button>
+    <button id="b-import" title="Import image / SVG">Import</button>
+    <button id="b-export" class="accent" title="Export (Ctrl+E)">Export</button>
+    <span class="sep"></span>
+    <button id="b-undo" title="Undo (Ctrl+Z)">&#8630;</button>
+    <button id="b-redo" title="Redo (Ctrl+Y)">&#8631;</button>
+    <span class="sep"></span>
+    <button id="b-zout" title="Zoom out">&minus;</button>
+    <button id="z-label" title="Fit to page">100%</button>
+    <button id="b-zin" title="Zoom in">+</button>
+    <button id="b-grid" title="Toggle grid">Grid</button>
+    <button id="b-snap" title="Toggle snap to grid">Snap</button>
+    <button id="b-panel" class="only-small" title="Properties">&#9776;</button>
+  </nav>
+  <input type="file" id="f-open" accept=".gfa,.json" hidden>
+  <input type="file" id="f-import" accept="image/*,.svg" hidden>
+</header>
 
+<main id="work">
+  <aside id="tools">
+    <button data-tool="select" class="on" title="Select (V)">&#8598;</button>
+    <button data-tool="rect" title="Rectangle (R)">&#9645;</button>
+    <button data-tool="ellipse" title="Ellipse (E)">&#9711;</button>
+    <button data-tool="polygon" title="Polygon (Y)">&#11039;</button>
+    <button data-tool="star" title="Star (S)">&#9733;</button>
+    <button data-tool="line" title="Line (L)">&#9585;</button>
+    <button data-tool="pen" title="Pen / Bezier (P) &mdash; double-click to finish">&#10002;</button>
+    <button data-tool="pencil" title="Freehand (B)">&#9998;</button>
+    <button data-tool="text" title="Text (T)">T</button>
+    <button data-tool="node" title="Node edit (N) &mdash; drag nodes/handles, double-click path to add node, double-click node to delete">&#9671;</button>
+    <button data-tool="eyedropper" title="Eyedropper (I)">&#8982;</button>
+    <button data-tool="eraser" title="Delete object (X)">&#9003;</button>
+    <button data-tool="hand" title="Pan (H / Space)">&#9995;</button>
+  </aside>
+
+  <section id="canvas-wrap">
+    <svg id="stage" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="gridpat" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M20 0H0V20" fill="none" stroke="#7aa" stroke-opacity=".35" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <g id="view">
+        <defs id="gdefs"></defs>
+        <rect id="page" x="0" y="0" width="1200" height="800" fill="#fff"/>
+        <g id="art"></g>
+        <rect id="grid" x="0" y="0" width="1200" height="800" fill="url(#gridpat)" pointer-events="none" display="none"/>
+        <g id="ui"></g>
+      </g>
+    </svg>
+    <div id="toast"></div>
+  </section>
+
+  <aside id="panel">
+    <details open><summary>Page</summary>
+      <div class="row"><label>Preset</label>
+        <select id="pg-preset">
+          <option value="">Custom</option>
+          <option value="794x1123">A4 portrait (96 dpi)</option>
+          <option value="1123x794">A4 landscape</option>
+          <option value="1123x1587">A3 portrait</option>
+          <option value="816x1056">US Letter</option>
+          <option value="1920x1080">HD 1920&times;1080</option>
+          <option value="1080x1080">Social square 1080</option>
+          <option value="1080x1920">Story 1080&times;1920</option>
+          <option value="1200x630">Banner 1200&times;630</option>
+          <option value="336x192">Business card</option>
+        </select></div>
+      <div class="row"><label>W / H</label><input type="number" id="pg-w" min="16" max="8000"><input type="number" id="pg-h" min="16" max="8000"><button id="pg-swap" title="Swap">&#8646;</button></div>
+      <div class="row"><label>Background</label><input type="color" id="pg-bg" value="#ffffff"></div>
+    </details>
+
+    <details open><summary>Object</summary>
+      <div class="row"><label>X / Y</label><input type="number" id="p-x"><input type="number" id="p-y"></div>
+      <div class="row"><label>W / H</label><input type="number" id="p-w" min="1"><input type="number" id="p-h" min="1"></div>
+      <div class="row"><label>Rotate</label><input type="number" id="p-rot" step="1"></div>
+    </details>
+
+    <details open><summary>Fill &amp; Outline</summary>
+      <div class="row"><label>Fill</label><input type="color" id="p-fill"><label class="chk"><input type="checkbox" id="p-fillOn"> on</label></div>
+      <div class="row"><label>Gradient</label><label class="chk"><input type="checkbox" id="p-grad"> on</label><input type="color" id="p-fill2"><input type="number" id="p-gangle" title="Angle" min="0" max="360"></div>
+      <div class="row"><label>Outline</label><input type="color" id="p-stroke"><label class="chk"><input type="checkbox" id="p-strokeOn"> on</label></div>
+      <div class="row"><label>Width</label><input type="number" id="p-sw" min="0" max="200" step="0.5">
+        <select id="p-dash"><option value="">Solid</option><option value="10 6">Dashed</option><option value="2 6">Dotted</option><option value="14 5 2 5">Dash-dot</option></select></div>
+      <div class="row"><label>Opacity</label><input type="range" id="p-op" min="0" max="100"></div>
+    </details>
+
+    <details id="d-shape"><summary>Shape</summary>
+      <div class="row"><label>Corner radius</label><input type="number" id="p-r" min="0"></div>
+      <div class="row"><label>Sides</label><input type="number" id="p-sides" min="3" max="64"></div>
+      <div class="row"><label>Star</label><label class="chk"><input type="checkbox" id="p-star"> on</label><input type="number" id="p-inner" min="0.1" max="0.95" step="0.05" title="Inner ratio"></div>
+      <div class="row"><label>Smooth curve</label><label class="chk"><input type="checkbox" id="p-smooth"> on</label><label class="chk"><input type="checkbox" id="p-closed"> closed</label></div>
+    </details>
+
+    <details id="d-text"><summary>Text</summary>
+      <textarea id="p-text" rows="3" placeholder="Type text (Marathi / Hindi / English)"></textarea>
+      <div class="row"><label>Font</label>
+        <select id="p-ff">
+          <option>Arial</option><option>Georgia</option><option>Times New Roman</option><option>Courier New</option>
+          <option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Impact</option>
+          <option>Comic Sans MS</option><option>Segoe UI</option><option>Noto Sans Devanagari</option><option>Mangal</option>
+          <option>serif</option><option>sans-serif</option><option>monospace</option>
+        </select></div>
+      <div class="row"><label>Size</label><input type="number" id="p-fs" min="4" max="800"><label class="chk"><input type="checkbox" id="p-bold"> B</label><label class="chk"><input type="checkbox" id="p-italic"> I</label></div>
+    </details>
+
+    <details open><summary>Arrange</summary>
+      <div class="grid4">
+        <button data-act="front" title="Bring to front">Front</button>
+        <button data-act="fwd" title="Forward">Fwd</button>
+        <button data-act="bwd" title="Backward">Back</button>
+        <button data-act="back" title="Send to back">Rear</button>
+        <button data-act="group" title="Group (Ctrl+G)">Group</button>
+        <button data-act="ungroup" title="Ungroup">Ungrp</button>
+        <button data-act="dup" title="Duplicate (Ctrl+D)">Dup</button>
+        <button data-act="del" title="Delete">Del</button>
+        <button data-act="flipx">Flip H</button>
+        <button data-act="flipy">Flip V</button>
+        <button data-act="selall">All</button>
+        <button data-act="clip">Paste</button>
+      </div>
+      <div class="grid4 small">
+        <button data-act="al-l">&#8676;</button><button data-act="al-c">&#8596;c</button><button data-act="al-r">&#8677;</button><button data-act="dist-h">&#8943;</button>
+        <button data-act="al-t">&#8613;</button><button data-act="al-m">&#8597;c</button><button data-act="al-b">&#8615;</button><button data-act="dist-v">&#8942;</button>
+      </div>
+    </details>
+
+    <details open id="d-nodes"><summary>Node edit</summary>
+      <div class="grid4">
+        <button data-nact="add" title="Add node after selected">+Node</button>
+        <button data-nact="del" title="Delete selected nodes (Del)">&minus;Node</button>
+        <button data-nact="cusp" title="Independent handles">Cusp</button>
+        <button data-nact="smooth" title="Aligned handles">Smooth</button>
+        <button data-nact="sym" title="Mirrored handles">Symm</button>
+        <button data-nact="line" title="Make segment straight">To line</button>
+        <button data-nact="curve" title="Make segment curved">To curve</button>
+        <button data-nact="close" title="Close / open path">Close</button>
+      </div>
+      <button id="b-tocurves" style="width:100%" title="Ctrl+Q">Convert to curves</button>
+    </details>
+
+    <details open id="d-shaping"><summary>Shaping</summary>
+      <div class="grid4">
+        <button data-bool="weld" title="Union of selected">Weld</button>
+        <button data-bool="trim" title="Top object cuts the ones below">Trim</button>
+        <button data-bool="intersect" title="Common area">Intersect</button>
+        <button data-bool="exclude" title="Non-overlapping parts">Exclude</button>
+        <button data-bool="front-back" title="Front minus back">Fr&minus;Bk</button>
+        <button data-bool="back-front" title="Back minus front">Bk&minus;Fr</button>
+        <button data-bool="combine" title="Ctrl+L">Combine</button>
+        <button data-bool="break" title="Ctrl+K">Break</button>
+      </div>
+    </details>
+
+    <details open id="d-blend"><summary>Blend</summary>
+      <div class="row"><label>Steps</label><input type="number" id="bl-steps" min="1" max="100" value="5"><button id="b-blend" class="accent">Blend 2 objects</button></div>
+    </details>
+
+    <details open id="d-cmyk"><summary>CMYK colour</summary>
+      <div class="row"><label>Apply to</label><select id="cm-target"><option value="fill">Fill</option><option value="stroke">Outline</option></select></div>
+      <div class="row cmyk">
+        <input type="number" id="cm-c" min="0" max="100" placeholder="C" title="Cyan %">
+        <input type="number" id="cm-m" min="0" max="100" placeholder="M" title="Magenta %">
+        <input type="number" id="cm-y" min="0" max="100" placeholder="Y" title="Yellow %">
+        <input type="number" id="cm-k" min="0" max="100" placeholder="K" title="Black %">
+      </div>
+      <div class="row"><label>Hex</label><span id="cm-hex" style="font-family:monospace">&mdash;</span></div>
+    </details>
+
+    <details open><summary>Layers</summary>
+      <ul id="layers"></ul>
+    </details>
+    <p class="credit">Ganesh Fine Art &middot; Developed by Ganesh Raykar</p>
+  </aside>
+</main>
+
+<footer id="status"><span id="s-coords">0, 0</span><span id="s-info">Ready</span><span class="credit-s">Developer: Ganesh Raykar</span></footer>
+
+<div id="exp-modal" class="modal" hidden>
+  <div class="card">
+    <h3>Export</h3>
+    <div class="row"><label>Format</label>
+      <select id="exp-fmt">
+        <option value="png">PNG</option>
+        <option value="jpg">JPEG</option>
+        <option value="webp">WebP</option>
+        <option value="avif">AVIF</option>
+        <option value="bmp">BMP</option>
+        <option value="ico">ICO (256&times;256)</option>
+        <option value="svg">SVG (vector)</option>
+        <option value="pdf">PDF</option>
+        <option value="tiff">TIFF (CMYK, print)</option>
+        <option value="pdfcmyk">PDF (CMYK, print)</option>
+        <option value="gfa">GFA project</option>
+      </select></div>
+    <div class="row"><label>Scale</label>
+      <select id="exp-scale"><option value="1">1&times;</option><option value="2">2&times;</option><option value="3">3&times;</option><option value="4">4&times;</option></select></div>
+    <div class="row"><label>Quality</label><input type="range" id="exp-q" min="10" max="100" value="92"></div>
+    <div class="row"><label>Transparent</label><label class="chk"><input type="checkbox" id="exp-transp"> background (PNG / WebP / AVIF / SVG)</label></div>
+    <div class="row end"><button id="exp-cancel">Cancel</button><button id="exp-go" class="accent">Export</button></div>
+  </div>
+</div>
+
+<script src="geom.js"></script>
+<script src="app.js"></script>
+<script src="advanced.js"></script>
+</body>
+</html>
