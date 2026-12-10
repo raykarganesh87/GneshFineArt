@@ -29,13 +29,30 @@
     "appId": "com.ganeshraykar.fineart",
     "productName": "Ganesh Fine Art",
     "copyright": "Copyright (c) Ganesh Raykar",
-    "files": ["electron/**", "src/**", "package.json"],
-    "directories": { "output": "dist", "buildResources": "build" },
+    "files": [
+      "electron/**",
+      "src/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
     "win": {
       "icon": "build/icon.png",
-      "target": ["nsis", "portable"],
-      "artifactName": "Ganesh-Fine-Art-${version}-${target}.${ext}"
+      "target": [
+        "nsis",
+        "portable"
+      ]
     },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "Ganesh Fine Art" }
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Ganesh Fine Art",
+      "artifactName": "Ganesh-Fine-Art-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Ganesh-Fine-Art-Portable-${version}.${ext}"
+    }
   }
 }
